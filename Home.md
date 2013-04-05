@@ -23,7 +23,7 @@ zapi.login("zabbix user", "zabbix pass")
 print "Connected to Zabbix API Version %s" % zapi.api_version()
 
 for h in zapi.host.get(extendoutput=True):
-    print h['host']
+    print h['hostid']
 ```
 
 Refer to the [Zabbix API Documentation](http://www.zabbix.com/documentation/1.8/api) and the [PyZabbix Examples](https://github.com/lukecyca/pyzabbix/tree/master/examples) for more information.
