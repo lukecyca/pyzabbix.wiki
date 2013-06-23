@@ -3,7 +3,7 @@
 **PyZabbix** is a Python module for working with the [Zabbix API](http://www.zabbix.com/documentation/1.8/api).
 
 ## Requirements
-* Zabbix 1.8 or later
+* Tested against Zabbix 2.0
 
 ## Getting Started
 
@@ -18,7 +18,7 @@ You can now import and use pyzabbix like so:
 ```python
 from pyzabbix import ZabbixAPI
 
-zapi = ZabbixAPI("http://zabbixserver.example.com", "httpauth user", "httpauth pass")
+zapi = ZabbixAPI("http://zabbixserver.example.com")
 zapi.login("zabbix user", "zabbix pass")
 print "Connected to Zabbix API Version %s" % zapi.api_version()
 
@@ -26,7 +26,7 @@ for h in zapi.host.get(extendoutput=True):
     print h['hostid']
 ```
 
-Refer to the [Zabbix API Documentation](http://www.zabbix.com/documentation/1.8/api) and the [PyZabbix Examples](https://github.com/lukecyca/pyzabbix/tree/master/examples) for more information.
+Refer to the [Zabbix API Documentation](https://www.zabbix.com/documentation/2.0/manual/appendix/api/api) and the [PyZabbix Examples](https://github.com/lukecyca/pyzabbix/tree/master/examples) for more information.
 
 ## License
 LGPL 2.1   http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html
