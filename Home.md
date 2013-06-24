@@ -28,6 +28,19 @@ for h in zapi.host.get(extendoutput=True):
 
 Refer to the [Zabbix API Documentation](https://www.zabbix.com/documentation/2.0/manual/appendix/api/api) and the [PyZabbix Examples](https://github.com/lukecyca/pyzabbix/tree/master/examples) for more information.
 
+## HTTP Auth
+If your server requires HTTP Auth, you can provide a configured [requests Session](http://docs.python-requests.org/en/latest/user/advanced/#session-objects) object.
+
+```python
+from pyzabbix import ZabbixAPI
+from requests import Session
+
+s = Session()
+s.auth = ("http user", "http password")
+
+zapi = ZabbixAPI("http://zabbixserver.example.com", s)
+```
+
 ## License
 LGPL 2.1   http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html
 
