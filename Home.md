@@ -28,15 +28,26 @@ for h in zapi.host.get(extendoutput=True):
 
 Refer to the [Zabbix API Documentation](https://www.zabbix.com/documentation/2.0/manual/appendix/api/api) and the [PyZabbix Examples](https://github.com/lukecyca/pyzabbix/tree/master/examples) for more information.
 
-## HTTP Auth
-If your server requires HTTP Auth, you can provide a configured [requests Session](http://docs.python-requests.org/en/latest/user/advanced/#session-objects) object.
+## Customizing the HTTP request
+PyZabbix uses the [requests](http://www.python-requests.org/en/latest/) library for http. You can customize the request parameters by providing a configured [requests Session](http://docs.python-requests.org/en/latest/user/advanced/#session-objects) object to PyZabbix.
+
+This is useful for:
+* Customizing headers
+* Enabling HTTP authentication
+* Enabling Keep-Alive
+* Disabling SSL certificate verification
 
 ```python
 from pyzabbix import ZabbixAPI
 from requests import Session
 
 s = Session()
+
+# Enable HTTP auth
 s.auth = ("http user", "http password")
+
+# Disable SSL certificate verification
+s.verify = False
 
 zapi = ZabbixAPI("http://zabbixserver.example.com", s)
 ```
