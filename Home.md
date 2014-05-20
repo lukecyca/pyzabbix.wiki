@@ -29,7 +29,7 @@ for h in zapi.host.get(extendoutput=True):
 Refer to the [Zabbix API Documentation](https://www.zabbix.com/documentation/2.2/manual/api) and the [PyZabbix Examples](https://github.com/lukecyca/pyzabbix/tree/master/examples) for more information.
 
 ## Customizing the HTTP request
-PyZabbix uses the [requests](http://www.python-requests.org/en/latest/) library for http. You can customize the request parameters by providing a configured [requests Session](http://docs.python-requests.org/en/latest/user/advanced/#session-objects) object to PyZabbix.
+PyZabbix uses the [requests](http://www.python-requests.org/en/latest/) library for http. You can customize the request parameters by configuring the [requests Session](http://docs.python-requests.org/en/latest/user/advanced/#session-objects) object used by PyZabbix.
 
 This is useful for:
 * Customizing headers
@@ -39,17 +39,17 @@ This is useful for:
 
 ```python
 from pyzabbix import ZabbixAPI
-from requests import Session
-
-s = Session()
-
-# Enable HTTP auth
-s.auth = ("http user", "http password")
-
-# Disable SSL certificate verification
-s.verify = False
 
 zapi = ZabbixAPI("http://zabbixserver.example.com", s)
+
+# Enable HTTP auth
+zapi.session.auth = ("http user", "http password")
+
+# Disable SSL certificate verification
+zapi.session.verify = False
+
+# Specify a timeout (in seconds)
+zapi.session.timeout = 5
 ```
 
 ## License
