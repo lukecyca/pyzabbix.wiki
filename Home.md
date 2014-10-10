@@ -3,7 +3,7 @@
 **PyZabbix** is a Python module for working with the [Zabbix API](https://www.zabbix.com/documentation/2.2/manual/api).
 
 ## Requirements
-* Tested against Zabbix 1.8 through 2.2
+* Tested against Zabbix 1.8 through 2.4
 
 ## Getting Started
 
@@ -22,7 +22,7 @@ zapi = ZabbixAPI("http://zabbixserver.example.com")
 zapi.login("zabbix user", "zabbix pass")
 print "Connected to Zabbix API Version %s" % zapi.api_version()
 
-for h in zapi.host.get(extendoutput=True):
+for h in zapi.host.get(output="extend"):
     print h['hostid']
 ```
 
@@ -40,7 +40,7 @@ This is useful for:
 ```python
 from pyzabbix import ZabbixAPI
 
-zapi = ZabbixAPI("http://zabbixserver.example.com", s)
+zapi = ZabbixAPI("http://zabbixserver.example.com")
 
 # Enable HTTP auth
 zapi.session.auth = ("http user", "http password")
@@ -49,7 +49,10 @@ zapi.session.auth = ("http user", "http password")
 zapi.session.verify = False
 
 # Specify a timeout (in seconds)
-zapi.session.timeout = 5
+zapi.timeout = 5.1
+
+# Login (in case of HTTP Auth, only the username is needed, the password, if passed, will be ignored)
+zapi.login("http user", "http password")
 ```
 
 ## License
