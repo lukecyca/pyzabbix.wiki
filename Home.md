@@ -55,6 +55,44 @@ zapi.timeout = 5.1
 zapi.login("http user", "http password")
 ```
 
+## Enabling debug logging
+If you need to debug some issue with the Zabbix API, you can enable the output of logging, pyzabbix already uses the default python logging facility but by default, it logs to "Null", you can change this behavior on your program, here's an example:
+```python
+import sys
+import logging
+from pyzabbix import ZabbixAPI
+
+stream = logging.StreamHandler(sys.stdout)
+stream.setLevel(logging.DEBUG)
+log = logging.getLogger('pyzabbix')
+log.addHandler(stream)
+log.setLevel(logging.DEBUG)
+
+
+zapi = ZabbixAPI("http://zabbixserver.example.com")
+zapi.login('admin','password')
+```
+The expected output is as following:
+
+```
+Sending: {
+    "params": {
+        "password": "password",
+        "user": "admin"
+    },
+    "jsonrpc": "2.0",
+    "method": "user.login",
+    "id": 2
+}
+Response Code: 200
+Response Body: {
+    "jsonrpc": "2.0",
+    "result": ".................",
+    "id": 2
+}
+>>>
+```
+
 ## License
 LGPL 2.1   http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html
 
