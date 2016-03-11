@@ -3,7 +3,7 @@
 **PyZabbix** is a Python module for working with the [Zabbix API](https://www.zabbix.com/documentation/2.2/manual/api).
 
 ## Requirements
-* Tested against Zabbix 1.8 through 2.4
+* Tested against Zabbix 1.8 through 3.0
 
 ## Getting Started
 
